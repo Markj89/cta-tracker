@@ -1,0 +1,53 @@
+name: Build & (Client) Test
+
+on:
+  pull_request:
+    branches:
+      - master
+      - development
+      - feature/*
+      - release/*
+      - bugFix/*
+      - hotFix/*
+
+  push:
+    branches:
+      - master
+      - development
+      - release/*
+
+jobs:
+  build-erver:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./server
+    steps:
+      - name: Checkout Server Folder
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: ./.github/actions/setup-node-deps/action-client.yaml
+
+  build-test-client:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./client
+    steps:
+      - name: Checkout Client Folder
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: ./.github/actions/setup-node-deps/action-server.yaml
+
+      - name: Run client tests
+        run: npm run test
+        working-directory: client
+
+  build:
+    needs: build-test-client
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build Application
+        run: npm run build
