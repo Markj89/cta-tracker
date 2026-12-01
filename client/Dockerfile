@@ -8,15 +8,13 @@ WORKDIR /app
 COPY package.json .
 
 #buildkit
-RUN yarn install --development --ignore-engines
+RUN npm install --legacy-peer-deps
 
 # Copy code files
 COPY . .
 
-RUN yarn run build
-
-#RUN yarn run build
+RUN npm run build
 
 EXPOSE 8080
 
-CMD ["yarn", "dev"]
+CMD ["npm", "buiid"]
