@@ -42,7 +42,7 @@
     "dev": "NODE_ENV=development webpack serve --hot --progress --color --open --config webpack.config.ts",
     "server": "PORT=3000 nodemon --experimental-modules ../server/index.mjs",
     "start": "concurrently \"npm run server\" \"npm run dev\"",
-    "build": "NODE_ENV=production webpack --mode production concurrently \"npm run build:server\" \"npm run build:client\"",
+    "build": "NODE_ENV=production webpack --mode production --config webpack.config.ts",
     "lint": "eslint src --ext js,ts,tsx",
     "test:watch": "jest --watch",
     "test": "jest",
