@@ -58,6 +58,5 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Build Application
-        run: npm run build
-        working-directory: client
+      - name: Build client, server, and nginx images
+        run: docker compose build client server nginx
