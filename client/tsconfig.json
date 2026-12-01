@@ -8,7 +8,6 @@
         "lib": ["es6", "es7", "ESNext", "dom", "DOM.Iterable"],
         "allowJs": true,
         "jsx": "react-jsx",
-        "baseUrl": "./src",
         "paths": {
             "@/*": ["./src/*"],
             "@hooks/*": ["./src/hooks/*"],
@@ -17,7 +16,6 @@
             "@Pages/*": ["./src/Pages/*"],
             "@context/*": ["./src/context/*"]
         },
-        "moduleResolution": "node",
         "forceConsistentCasingInFileNames": true,
         "noImplicitReturns": true,
         "esModuleInterop": true,
