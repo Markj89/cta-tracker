@@ -56,4 +56,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Build Application
-        run: npm run build
+        run: cd client && npm run build
