@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect } from 'react';
+import React, { useState, useContext, useEffect, useMemo } from 'react';
 import Map from './components/Map/Map';
 import { MapContext } from './context/MapContext';
 import useGetCurrentPosition from './hooks/useGetCurrentPosition';
@@ -15,6 +15,7 @@ import { findLocationsInRange } from './components/Map/Map.logic';
 import useArrivals from './hooks/useArrivals';
 import useArrivalById from './hooks/useArrivalById';
 import Header from './components/Header/Header';
+import { Stations, Station } from './components/Map';
 
 function App() {  
   const {location, setLocation, setScreenSize, station, setStations } = useContext(MapContext);
@@ -26,14 +27,14 @@ function App() {
     `${process.env.SERVER_URL}/stations`
   );
 
-  const markers = mapMarkers(stations);
-  const mappedStations = mapStations(markers);
-  const nearbyLocations = findLocationsInRange(
-      mappedStations,
-      currentLocation,
-      1
+  const markers = useMemo(() => mapMarkers(stations), [stations]);
+  const mappedStations: Stations[] = useMemo(() => mapStations(markers), [markers]);
+  const nearbyLocations: Stations[] = findLocationsInRange(
+    mappedStations,
+    currentLocation,
+    5
   );
-  const nearbyLocationsIds = nearbyLocations?.map((location) => location?.map_id);
+  const nearbyLocationsIds: Stations[] = useMemo(() => nearbyLocations?.map((location) => location?.map_id), [nearbyLocations]);
   const { data: arrivalsData, loading: dataLoading, error } = useArrivals(nearbyLocationsIds, 30000);
   const { data: arrivalData, loading: arrivalDataLoading, executeHook  } = useArrivalById(station?.map_id);
 
@@ -52,11 +53,11 @@ function App() {
     setStations(stations);
   }, [stations]);
 
-  useEffect(() => {
-    if (station) {
-      executeHook(station?.map_id);
-    }
-  }, [station]);
+  // useEffect(() => {
+  //   if (station) {
+  //     useArrivalById(station?.map_id);
+  //   }
+  // }, [station]);
   
   if (loading && dataLoading) {
     return <LoadingPage />
@@ -71,7 +72,7 @@ function App() {
             <Route path={"/"}  element={
               isLoading && location?.lat !== 0 && (
                 <Wrapper apiKey={`${process.env.GOOGLE_KEY}`} render={render} libraries={["maps", "marker"]}>
-                  <Map height={height} width={width} currentLocation={location} nearbyLocations={nearbyLocations} stations={stations} arrivals={arrivalData ?? arrivalsData} nearbyLocationsIds={nearbyLocationsIds} arrivalsLoading={dataLoading} arrivalErrors={error} zoom={11} />
+                  <Map height={height} width={width} currentLocation={location} nearbyLocations={nearbyLocations} stations={stations} arrivals={arrivalsData} nearbyLocationsIds={nearbyLocationsIds} arrivalsLoading={dataLoading} arrivalErrors={error} zoom={11} />
                 </Wrapper>
               )
             } />
