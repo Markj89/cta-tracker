@@ -26,9 +26,10 @@ jobs:
           ref: master
           fetch-depth: 0
 
-
       - name: Setup Node & Dependencies
-        uses: ./.github/actions/setup-node-deps/action-client.yaml
+        uses: ./.github/actions/setup-node-deps
+        with:
+          working-directory: client
 
       - name: Install changelog generator
         run: npm install --global generate-changelog
