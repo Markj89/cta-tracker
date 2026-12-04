@@ -1,0 +1,22 @@
+name: Setup Node.js and Dependencies
+description: Set up Node.js 20 with caching and install dependencies for a given directory
+
+inputs:
+  working-directory:
+    description: Folder containing package.json and package-lock.json
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20.x
+        cache: npm
+        cache-dependency-path: ${{ inputs.working-directory }}/package-lock.json
+
+    - name: Install Dependencies
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: npm install --legacy-peer-deps

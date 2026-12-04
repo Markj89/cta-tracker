@@ -1,0 +1,9 @@
+name: "Auto Assign Pull Requests"
+on:
+  pull_request_target:
+    types: [opened, ready_for_review]
+
+permissions:
+  pull-requests: write
+
+addAssignees: true

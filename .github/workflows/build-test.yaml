@@ -1,0 +1,62 @@
+name: Build & (Client) Test
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches:
+      - master
+      - development
+      - feature/*
+      - release/*
+      - bugFix/*
+      - hotFix/*
+
+  push:
+    branches:
+      - master
+      - development
+      - release/*
+
+jobs:
+  build-server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./server
+    steps:
+      - name: Checkout Server Folder
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: ./.github/actions/setup-node-deps
+        with:
+          working-directory: server
+
+  build-test-client:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./client
+    steps:
+      - name: Checkout Client Folder
+        uses: actions/checkout@v4
+
+      - name: Setup
+        uses: ./.github/actions/setup-node-deps
+        with:
+          working-directory: client
+
+      - name: Run client tests
+        run: npm run test
+
+  build:
+    needs: build-test-client
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Build client, server, and nginx images
+        run: docker compose build client server nginx

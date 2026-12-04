@@ -72,7 +72,7 @@ services:
       - server
     expose:
       - 8080
-    command: yarn run dev
+    command: npm run build
     stdin_open: true
     tty: true
 
